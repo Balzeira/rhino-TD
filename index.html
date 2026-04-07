@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reino Rinoceronte TD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- UI Layer -->
+      <div id="ui-layer">
+        
+        <!-- Top HUD -->
+        <div id="top-hud" class="hidden">
+          <div class="stat-box hp-box">❤️ <span id="hp-disp">100</span></div>
+          <div class="stat-box gold-box">🍌 <span id="gold-disp">500</span></div>
+          <div class="stat-box wave-box">Onda <span id="wave-disp">1</span>/<span id="max-wave-disp">20</span></div>
+        </div>
+
+        <!-- Sidebar / Tower selection -->
+        <div id="sidebar" class="hidden">
+          <h2 class="sidebar-title">Quartel Rhino</h2>
+          <div id="tower-grid"></div>
+        </div>
+
+        <!-- Upgrade Panel (Hidden by default) -->
+        <div id="upgrade-panel" class="hidden">
+          <h3 id="upg-title">Tanque Nv. 1</h3>
+          <p id="upg-desc">Ataque pesado corporal.</p>
+          <button id="upg-btn">Melhorar (🍌 150)</button>
+          <button id="sell-btn">Vender</button>
+        </div>
+
+        <!-- World Map / Campaign Selection -->
+        <div id="world-map">
+          <h1 class="game-title">Reino Rinoceronte</h1>
+          <h2 class="game-subtitle">A Ameaça do Caçador Turco</h2>
+          
+          <div class="map-nodes">
+            <button class="map-node unlocked" data-level="1" style="top: 20%; left: 10%;">1. Savana Pacífica</button>
+            <button class="map-node locked" data-level="2" style="top: 40%; left: 30%;">2. Floresta Densa</button>
+            <button class="map-node locked" data-level="3" style="top: 60%; left: 50%;">3. Montanha Rochosa</button>
+            <button class="map-node locked" data-level="4" style="top: 30%; left: 70%;">4. Ruínas Antigas</button>
+            <button class="map-node locked" data-level="5" style="top: 80%; left: 85%;">5. Castelo Final</button>
+          </div>
+        </div>
+
+        <!-- Story / Dialogue Cutscene Screen -->
+        <div id="story-screen" class="hidden">
+          <div class="dialogue-box">
+            <div id="speaker-img" class="speaker-rhino"></div>
+            <div class="dialogue-content">
+              <h3 id="speaker-name">Rei Rinoceronte</h3>
+              <p id="dialogue-text">Os capangas do caçador turco estão se aproximando! Preparem nossas defesas.</p>
+              <button id="next-dialogue-btn">Próximo ❯</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Game Over / Victory Overlay -->
+        <div id="game-overlay" class="hidden">
+          <h1 id="overlay-title">Vitória!</h1>
+          <button id="overlay-btn" class="action-btn">Mundo Seguinte</button>
+          <button id="back-map-btn" class="action-btn">Voltar ao Mapa</button>
+        </div>
+
+      </div>
+
+      <!-- Main Game Canvas -->
+      <canvas id="gameCanvas" width="1024" height="768"></canvas>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
